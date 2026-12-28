@@ -20,6 +20,7 @@
  .day input{width:22px;height:22px;margin-top:2px;cursor:pointer}
  .t{font-weight:600}.m{color:#94a3b8;font-size:14px;margin-top:3px}
  .p{color:#fbbf24;font-size:14px;margin-top:3px}
+ .link{    text-decoration: none;color: #ff00e0;font-size: 0.8rem;font-weight: 600;}
 </style>
 </head>
 <body>
@@ -30,16 +31,16 @@
 <div class="grid" id="grid"></div>
 <script>
 const phases=[
-{n:"Basics",h:6,project:"Calculator, guessing game",topics:["Setup, syntax, variables, types, operators","Conditions, loops, functions","Strings and mini projects"]},
-{n:"Data Structures",h:6,project:"Contact book",topics:["Lists, tuples, slicing","Sets and dictionaries","Comprehensions, scope, lambda, recursion, project"]},
-{n:"Files, Errors, Tools",h:6,project:"Expense tracker",topics:["File handling, CSV, JSON","Exceptions and error handling","Modules, packages, pip, virtual environments","Git basics","Expense tracker project"]},
-{n:"OOP",h:6,project:"Library system",topics:["Classes, objects, inheritance","Polymorphism, encapsulation, dunder methods, dataclasses","Library system project and revision"]},
-{n:"Advanced Python",h:2.5,project:"Logging and timing tools",topics:["Iterators and generators","Decorators","Context managers","Type hints","collections and itertools","Logging and timing tools project"]},
-{n:"Concurrency",h:2.5,project:"Fast file downloader",topics:["Threading","Multiprocessing","asyncio basics","asyncio with APIs","File downloader project"]},
-{n:"APIs, DB, Auth",h:2.5,project:"Full tested API with Angular",topics:["requests: consuming APIs","SQL with sqlite3","pytest","Logging and error handling in APIs","FastAPI endpoints","FastAPI with database","Login and password hashing","JWT tokens","Protected endpoints, env secrets","CORS and Angular connection","Final project","Git upload and revision"]}
+{n:"Basics",h:6,project:"Calculator, guessing game",topics:["Setup, syntax, variables, types, operators","Conditions, loops, functions","Strings and mini projects"], notes:['./Python Day 1 Notes.md', './Python Day 2 Notes.md', './Python Day 3 Notes.md']},
+{n:"Data Structures",h:6,project:"Contact book",topics:["Lists, tuples, slicing","Sets and dictionaries","Comprehensions, scope, lambda, recursion, project"], notes: ['./Python Day 4 Notes.md', './Python Day 5 Notes.md', './Python Day 6 Notes.md']},
+{n:"Files, Errors, Tools",h:6,project:"Expense tracker",topics:["File handling, CSV, JSON","Exceptions and error handling","Modules, packages, pip, virtual environments","Git basics","Expense tracker project"], notes: ['./Python Day 7 Notes.md', './Python Day 8 Notes.md', './Python Day 9 Notes.md', './Python Day 10 Notes.md', './Python Day 11 Notes.md']},
+{n:"OOP",h:6,project:"Library system",topics:["Classes, objects, inheritance","Polymorphism, encapsulation, dunder methods, dataclasses","Library system project and revision"], notes : ['./Python Day 12 Notes.md', './Python Day 13 Notes.md', './Python Day 14 Notes.md']},
+{n:"Advanced Python",h:2.5,project:"Logging and timing tools",topics:["Iterators and generators","Decorators","Context managers","Type hints","collections and itertools","Logging and timing tools project"], notes:['./Python Day 15 Notes.md', './Python Day 16 Notes.md', './Python Day 17 Notes.md', './Python Day 18 Notes.md', './Python Day 19 Notes.md', './Python Day 20 Notes.md']},
+{n:"Concurrency",h:2.5,project:"Fast file downloader",topics:["Threading","Multiprocessing","asyncio basics","asyncio with APIs","File downloader project"], notes:['./Python_Day_21_Threading.md', './Python_Day_22_Multiprocessing.md', './Python_Day_23_Asyncio_Basics.md', './Python_Day_24_Asyncio_APIs.md', './Python_Day_25_File_Downloader.md']},
+{n:"APIs, DB, Auth",h:2.5,project:"Full tested API with Angular",topics:["requests: consuming APIs","SQL with sqlite3","pytest","Logging and error handling in APIs","FastAPI endpoints","FastAPI with database","Login and password hashing","JWT tokens","Protected endpoints, env secrets","CORS and Angular connection","Final project","Git upload and revision", "Missed", "Final 10 Projects"], notes: ['./Python_Day_26_Requests_APIs.md', './Python_Day_27_SQL_sqlite3.md', './Python_Day_28_Pytest.md', './Python_Day_29_API_Logging_Errors.md', './Python_Day_30_FastAPI_Endpoints.md', './Python_Day_31_FastAPI_Database.md', './Python_Day_32_Password_Hashing.md', './Python_Day_33_JWT_Tokens.md', './Python_Day_34_Protected_Endpoints.md', './Python_Day_35_CORS_Angular.md', './Python_Day_36_Final_Project.md', './Python_Day_37_Git_Upload_Revision.md', './Python_Day_38_Debugging_Regex_Extras.md', './Python_10_Portfolio_Projects.md']}
 ];
 const days=[];let d=1;
-phases.forEach((p,pi)=>p.topics.forEach(t=>{days.push({d:d++,t,p:p.n,pi,h:p.h,proj:p.project})}));
+phases.forEach((p,pi)=>p.topics.forEach((t,index)=>{days.push({d:d++,t,p:p.n,pi,h:p.h,proj:p.project,notes:p.notes[index]})}));
 let state=JSON.parse(localStorage.getItem('py37')||'{}');
 let filter=-1;
 const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
@@ -59,7 +60,7 @@ function render(){
  days.filter(x=>filter<0||x.pi===filter).forEach(x=>{
   const div=document.createElement('div');
   div.className='day'+(x.h>=6?' fast':'')+(state[x.d]?' done':'');
-  div.innerHTML='<input type="checkbox" '+(state[x.d]?'checked':'')+'><div><div class="t">Day '+x.d+': '+x.t+'</div><div class="m">'+x.p+' | '+x.h+' hours</div><div class="p">Project: '+x.proj+'</div></div>';
+  div.innerHTML='<input type="checkbox" '+(state[x.d]?'checked':'')+'><div><div class="t">Day '+x.d+': '+x.t+'</div><div class="m">'+x.p+' | '+x.h+' hours</div><div class="p">Project: '+x.proj+`</div><div> <a href="${x.notes}" class="link" target="_blank">Notes</div></div>`;
   div.querySelector('input').onchange=e=>{state[x.d]=e.target.checked;localStorage.setItem('py37',JSON.stringify(state));render()};
   grid.appendChild(div);
  });
