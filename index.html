@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 37 Day Tracker</title>
+<style>
+ body{font-family:Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}
+ h1{text-align:center;margin:0 0 6px}
+ .sub{text-align:center;color:#94a3b8;margin-bottom:16px}
+ .bar{max-width:900px;margin:0 auto 20px;background:#1e293b;border-radius:10px;overflow:hidden;height:22px}
+ .fill{height:100%;background:linear-gradient(90deg,#22c55e,#38bdf8);width:0;transition:width .3s;text-align:center;font-size:13px;color:#04121f;font-weight:bold}
+ .tabs{text-align:center;margin-bottom:16px}
+ .tabs button{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:8px 12px;margin:3px;cursor:pointer}
+ .tabs button.on{background:#38bdf8;color:#04121f}
+ .grid{max-width:900px;margin:auto;display:grid;gap:10px}
+ .day{background:#1e293b;border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;border-left:5px solid #38bdf8}
+ .day.fast{border-left-color:#f97316}
+ .day.done{opacity:.55;border-left-color:#22c55e}
+ .day input{width:22px;height:22px;margin-top:2px;cursor:pointer}
+ .t{font-weight:600}.m{color:#94a3b8;font-size:14px;margin-top:3px}
+ .p{color:#fbbf24;font-size:14px;margin-top:3px}
+</style>
+</head>
+<body>
+<h1>Python Course: 37 Days</h1>
+<div class="sub">Days 1-14: 6 hours a day (fast phase) | Days 15-37: 2.5 hours a day | AI course: 1 hour a day from Day 15</div>
+<div class="bar"><div class="fill" id="fill">0%</div></div>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+<script>
+const phases=[
+{n:"Basics",h:6,project:"Calculator, guessing game",topics:["Setup, syntax, variables, types, operators","Conditions, loops, functions","Strings and mini projects"]},
+{n:"Data Structures",h:6,project:"Contact book",topics:["Lists, tuples, slicing","Sets and dictionaries","Comprehensions, scope, lambda, recursion, project"]},
+{n:"Files, Errors, Tools",h:6,project:"Expense tracker",topics:["File handling, CSV, JSON","Exceptions and error handling","Modules, packages, pip, virtual environments","Git basics","Expense tracker project"]},
+{n:"OOP",h:6,project:"Library system",topics:["Classes, objects, inheritance","Polymorphism, encapsulation, dunder methods, dataclasses","Library system project and revision"]},
+{n:"Advanced Python",h:2.5,project:"Logging and timing tools",topics:["Iterators and generators","Decorators","Context managers","Type hints","collections and itertools","Logging and timing tools project"]},
+{n:"Concurrency",h:2.5,project:"Fast file downloader",topics:["Threading","Multiprocessing","asyncio basics","asyncio with APIs","File downloader project"]},
+{n:"APIs, DB, Auth",h:2.5,project:"Full tested API with Angular",topics:["requests: consuming APIs","SQL with sqlite3","pytest","Logging and error handling in APIs","FastAPI endpoints","FastAPI with database","Login and password hashing","JWT tokens","Protected endpoints, env secrets","CORS and Angular connection","Final project","Git upload and revision"]}
+];
+const days=[];let d=1;
+phases.forEach((p,pi)=>p.topics.forEach(t=>{days.push({d:d++,t,p:p.n,pi,h:p.h,proj:p.project})}));
+let state=JSON.parse(localStorage.getItem('py37')||'{}');
+let filter=-1;
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+function renderTabs(){
+ tabs.innerHTML='';
+ [{n:'All'},...phases].forEach((p,i)=>{
+  const b=document.createElement('button');
+  b.textContent=p.n;
+  if(filter===i-1)b.className='on';
+  b.onclick=()=>{filter=i-1;render()};
+  tabs.appendChild(b);
+ });
+}
+function render(){
+ renderTabs();
+ grid.innerHTML='';
+ days.filter(x=>filter<0||x.pi===filter).forEach(x=>{
+  const div=document.createElement('div');
+  div.className='day'+(x.h>=6?' fast':'')+(state[x.d]?' done':'');
+  div.innerHTML='<input type="checkbox" '+(state[x.d]?'checked':'')+'><div><div class="t">Day '+x.d+': '+x.t+'</div><div class="m">'+x.p+' | '+x.h+' hours</div><div class="p">Project: '+x.proj+'</div></div>';
+  div.querySelector('input').onchange=e=>{state[x.d]=e.target.checked;localStorage.setItem('py37',JSON.stringify(state));render()};
+  grid.appendChild(div);
+ });
+ const total=days.length;
+ const done=Object.values(state).filter(Boolean).length;
+ const pct=Math.round(done/total*100);
+ const f=document.getElementById('fill');
+ f.style.width=pct+'%';
+ f.textContent=done+' / '+total+' days ('+pct+'%)';
+}
+render();
+</script>
+</body>
+</html>
