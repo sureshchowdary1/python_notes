@@ -60,7 +60,22 @@ function render(){
  days.filter(x=>filter<0||x.pi===filter).forEach(x=>{
   const div=document.createElement('div');
   div.className='day'+(x.h>=6?' fast':'')+(state[x.d]?' done':'');
-  div.innerHTML='<input type="checkbox" '+(state[x.d]?'checked':'')+'><div><div class="t">Day '+x.d+': '+x.t+'</div><div class="m">'+x.p+' | '+x.h+' hours</div><div class="p">Project: '+x.proj+`</div><div> <a href="${x.notes}" class="link" target="_blank">Notes</div></div>`;
+  div.innerHTML = `
+  <input type="checkbox" ${state[x.d] ? 'checked' : ''}>
+  <div>
+    <div class="t">Day ${x.d}: ${x.t}</div>
+    <div class="m">${x.p} | ${x.h} hours</div>
+    <div class="p">Project: ${x.proj}</div>
+    <div>
+      <a href="${encodeURI(x.notes)}"
+         class="link"
+         target="_blank"
+         rel="noopener noreferrer">
+         Notes
+      </a>
+    </div>
+  </div>
+`;
   div.querySelector('input').onchange=e=>{state[x.d]=e.target.checked;localStorage.setItem('py37',JSON.stringify(state));render()};
   grid.appendChild(div);
  });
