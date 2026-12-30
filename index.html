@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Python 56 Day Tracker</title>
+<title>Python 127 Day Tracker</title>
 <style>
  body{font-family:Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}
  h1{text-align:center;margin:0 0 6px}
@@ -24,8 +24,8 @@
 </style>
 </head>
 <body>
-<h1>Python Course: 56 Days</h1>
-<div class="sub">Days 1-14: 6 hours a day (fast phase) | Days 15-56: 2.5 hours a day | AI course: 1 hour a day from Day 15</div>
+<h1>Python Course: 127 Days</h1>
+<div class="sub">Days 1-14: 6 hours a day (fast phase) | Days 15-127: 2.5 hours a day | AI course: 1 hour a day from Day 15</div>
 <div class="bar"><div class="fill" id="fill">0%</div></div>
 <div class="tabs" id="tabs"></div>
 <div class="grid" id="grid"></div>
@@ -39,7 +39,13 @@ const phases=[
 {n:"Concurrency",h:2.5,project:"Fast file downloader",topics:["Threading","Multiprocessing","asyncio basics","asyncio with APIs","File downloader project"], notes:['./Python_Day_21_Threading.md', './Python_Day_22_Multiprocessing.md', './Python_Day_23_Asyncio_Basics.md', './Python_Day_24_Asyncio_APIs.md', './Python_Day_25_File_Downloader.md']},
 {n:"APIs, DB, Auth",h:2.5,project:"Full tested API with Angular",topics:["requests: consuming APIs","SQL with sqlite3","pytest","Logging and error handling in APIs","FastAPI endpoints","FastAPI with database","Login and password hashing","JWT tokens","Protected endpoints, env secrets","CORS and Angular connection","Final project","Git upload and revision", "Missed", "Final 10 Projects"], notes: ['./Python_Day_26_Requests_APIs.md', './Python_Day_27_SQL_sqlite3.md', './Python_Day_28_Pytest.md', './Python_Day_29_API_Logging_Errors.md', './Python_Day_30_FastAPI_Endpoints.md', './Python_Day_31_FastAPI_Database.md', './Python_Day_32_Password_Hashing.md', './Python_Day_33_JWT_Tokens.md', './Python_Day_34_Protected_Endpoints.md', './Python_Day_35_CORS_Angular.md', './Python_Day_36_Final_Project.md', './Python_Day_37_Git_Upload_Revision.md', './Python_Day_38_Debugging_Regex_Extras.md', './Python_10_Portfolio_Projects.md']},
 {n:"Backend and Deployment",h:2.5,project:"Deploy the expense API",topics:['PostgreSQL and deeper SQL','SQLAlchemy','Alembic migrations','FastAPI project structure','Uploads, background tasks, WebSockets','Refresh tokens, roles, rate limits','Redis and job queues','Docker','CI/CD and deployment'], notes:['./Python_Day_40_PostgreSQL.md','./Python_Day_41_SQLAlchemy.md','./Python_Day_42_Alembic.md','./Python_Day_43_FastAPI_Structure.md','./Python_Day_44_Uploads_Tasks_WebSockets.md','./Python_Day_45_Auth_Advanced.md','./Python_Day_46_Redis_Queues.md','./Python_Day_47_Docker.md','./Python_Day_48_CICD_Deployment.md']},
-{n:"Deeper Python",h:2.5,project:"DSA practice and refactoring",topics:['Big-O, stacks, heaps, searching','Linked lists, trees, graphs, DP','Advanced asyncio','Object model','functools and advanced typing','Mocking, coverage, async tests','Performance and the GIL','SOLID and design patterns'], notes:['./Python_Day_49_DSA_Basics.md','./Python_Day_50_DSA_More.md','./Python_Day_51_Asyncio_Advanced.md','./Python_Day_52_Object_Model.md','./Python_Day_53_Advanced_Tools.md','./Python_Day_54_Testing_Advanced.md','./Python_Day_55_Performance.md','./Python_Day_56_Design_Patterns.md']}
+{n:"Deeper Python",h:2.5,project:"DSA practice and refactoring",topics:['Big-O, stacks, heaps, searching','Linked lists, trees, graphs, DP','Advanced asyncio','Object model','functools and advanced typing','Mocking, coverage, async tests','Performance and the GIL','SOLID and design patterns'], notes:['./Python_Day_49_DSA_Basics.md','./Python_Day_50_DSA_More.md','./Python_Day_51_Asyncio_Advanced.md','./Python_Day_52_Object_Model.md','./Python_Day_53_Advanced_Tools.md','./Python_Day_54_Testing_Advanced.md','./Python_Day_55_Performance.md','./Python_Day_56_Design_Patterns.md']},
+{n:"Python Core",h:2.5,project:"Python Core practice",topics:["Python memory management", "Garbage collection", "Mutable vs immutable objects", "Shallow copy vs deep copy", "Regular expressions (Regex)", "Date and time handling", "pathlib, os and shutil", "Environment variables and python-dotenv", "Command-line arguments (argparse)", "Custom exception classes", "Absolute and relative imports", "Python serialization and deserialization"], notes:["./Python_Day_57_Memory.md", "./Python_Day_58_Garbage_Collection.md", "./Python_Day_59_Mutability.md", "./Python_Day_60_Copy.md", "./Python_Day_61_Regex.md", "./Python_Day_62_Date_Time.md", "./Python_Day_63_Paths_Files.md", "./Python_Day_64_Env_Variables.md", "./Python_Day_65_Argparse.md", "./Python_Day_66_Custom_Exceptions.md", "./Python_Day_67_Imports.md", "./Python_Day_68_Serialization.md"]},
+{n:"Advanced Python",h:2.5,project:"Advanced Python practice",topics:["__new__() vs __init__()", "Method Resolution Order (MRO)", "Multiple inheritance in depth", "Descriptors and properties", "Metaclasses", "Duck typing", "Abstract Base Classes (ABC)", "Protocols", "Structural pattern matching (match-case)", "Weak references", "Advanced generics and TypeVar", "Performance profiling (cProfile, timeit)"], notes:["./Python_Day_69_New_vs_Init.md", "./Python_Day_70_MRO.md", "./Python_Day_71_Multiple_Inheritance.md", "./Python_Day_72_Descriptors.md", "./Python_Day_73_Metaclasses.md", "./Python_Day_74_Duck_Typing.md", "./Python_Day_75_ABC.md", "./Python_Day_76_Protocols.md", "./Python_Day_77_Match_Case.md", "./Python_Day_78_Weak_References.md", "./Python_Day_79_Generics.md", "./Python_Day_80_Profiling.md"]},
+{n:"Backend & APIs",h:2.5,project:"Backend & APIs practice",topics:["HTTP fundamentals and status codes", "REST API design principles", "Pydantic advanced validation", "FastAPI dependency injection", "FastAPI middleware", "OpenAPI and Swagger", "Database transactions", "Database indexes and query optimization", "OAuth2 authentication", "CSRF and XSS security", "Token rotation and revocation", "Redis caching strategies", "Celery and background task processing", "Nginx and reverse proxy", "API observability and health checks"], notes:["./Python_Day_81_HTTP.md", "./Python_Day_82_REST.md", "./Python_Day_83_Pydantic.md", "./Python_Day_84_Dependency_Injection.md", "./Python_Day_85_Middleware.md", "./Python_Day_86_OpenAPI.md", "./Python_Day_87_Transactions.md", "./Python_Day_88_Indexes.md", "./Python_Day_89_OAuth2.md", "./Python_Day_90_CSRF_XSS.md", "./Python_Day_91_Token_Rotation.md", "./Python_Day_92_Redis_Caching.md", "./Python_Day_93_Celery.md", "./Python_Day_94_Nginx.md", "./Python_Day_95_Observability.md"]},
+{n:"Testing & Quality",h:2.5,project:"Testing & Quality practice",topics:["unittest framework", "pytest fixtures", "Parameterized testing", "Integration testing", "End-to-end testing", "Async testing", "Ruff and Pylint", "Black formatter", "Pre-commit hooks"], notes:["./Python_Day_96_Unittest.md", "./Python_Day_97_Fixtures.md", "./Python_Day_98_Parameterized.md", "./Python_Day_99_Integration.md", "./Python_Day_100_E2E.md", "./Python_Day_101_Async_Testing.md", "./Python_Day_102_Ruff_Pylint.md", "./Python_Day_103_Black.md", "./Python_Day_104_Pre_Commit.md"]},
+{n:"Data Engineering",h:2.5,project:"Data Engineering practice",topics:["NumPy", "Pandas", "Data cleaning and transformation", "GroupBy, merge, join and pivot", "Parquet and Apache Arrow", "ETL pipeline development", "Data validation", "Batch processing", "Apache Airflow", "Incremental data loading", "SQL integration using SQLAlchemy", "Data pipeline monitoring"], notes:["./Python_Day_105_NumPy.md", "./Python_Day_106_Pandas.md", "./Python_Day_107_Cleaning.md", "./Python_Day_108_GroupBy_Merge.md", "./Python_Day_109_Parquet_Arrow.md", "./Python_Day_110_ETL.md", "./Python_Day_111_Data_Validation.md", "./Python_Day_112_Batch.md", "./Python_Day_113_Airflow.md", "./Python_Day_114_Incremental.md", "./Python_Day_115_SQLAlchemy_Integration.md", "./Python_Day_116_Pipeline_Monitoring.md"]},
+{n:"AI & LLM",h:2.5,project:"AI & LLM practice",topics:["LLM fundamentals", "Prompt engineering", "OpenAI API integration", "Structured outputs", "Embeddings", "Vector databases", "RAG architecture", "LangChain", "Function/tool calling", "AI evaluation", "AI application security"], notes:["./Python_Day_117_LLM_Basics.md", "./Python_Day_118_Prompting.md", "./Python_Day_119_OpenAI_API.md", "./Python_Day_120_Structured_Outputs.md", "./Python_Day_121_Embeddings.md", "./Python_Day_122_Vector_DB.md", "./Python_Day_123_RAG.md", "./Python_Day_124_LangChain.md", "./Python_Day_125_Tool_Calling.md", "./Python_Day_126_AI_Evaluation.md", "./Python_Day_127_AI_Security.md"]}
 ];
 const days=[];let d=1;
 phases.forEach((p,pi)=>p.topics.forEach((t,index)=>{days.push({d:d++,t,p:p.n,pi,h:p.h,proj:p.project,notes:p.notes[index]})}));
@@ -69,12 +75,12 @@ function render(){
     <div class="m">${x.p} | ${x.h} hours</div>
     <div class="p">Project: ${x.proj}</div>
     <div>
-      <a href="${encodeURI(x.notes)}"
+      ${x.notes ? `<a href="${encodeURI(x.notes)}"
          class="link"
          target="_blank"
          rel="noopener noreferrer">
          Notes
-      </a>
+      </a>` : '<span class="m">Notes coming soon</span>'}
     </div>
   </div>
 `;
